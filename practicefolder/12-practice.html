@@ -1,0 +1,68 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>practice lesson 12</title>
+</head>
+<body>
+   <button onclick="
+      changeText();
+   
+    " class="js-button">start</button>
+
+  <script>
+    /////////12 a///////////
+    // const add=function (){
+    //   console.log(2+3);
+    // }
+    // add();
+    // add();
+   
+    /***************12 b***************/
+    
+    //  function runTwice(fun){
+    //      fun();
+    //      fun();
+    //  }
+
+    //  runTwice(add);
+
+    //  runTwice(function(){
+    //   console.log("12b");
+    //  })
+  
+  /***************12 c****************/
+    function changeText(){
+      document.querySelector('.js-button').innerHTML='Loading';
+      setTimeout(function(){
+        document.querySelector('.js-button').innerHTML='Finished!';
+
+      },1000);
+    }
+
+  </script>
+</body>
+</html>  -->
+
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <button class="js-button" onclick="
+      updateButton();
+    ">Start</button>
+
+    <script>
+      // Grouping the JavaScript code into a function
+      // is optional, but it is a bit cleaner.
+      function updateButton() {
+        const button = document.querySelector('.js-button');
+          button.innerHTML='Loading...';
+        setTimeout(function() {
+          button.innerHTML = 'Finished!';
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

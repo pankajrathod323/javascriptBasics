@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <body>
+    <p>
+      <button onclick="
+        updateCalculation('1')
+      ">1</button>
+
+      <button onclick="
+            updateCalculation('1')
+      ">2</button>
+
+      <button onclick="
+        updateCalculation('1')
+      ">3</button>
+
+      <button onclick="
+        updateCalculation('1')
+      ">+</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('1')
+        ">4</button>
+
+      <button onclick="
+          updateCalculation('1')
+      ">5</button>
+
+      <button onclick="
+         updateCalculation('1')
+      ">6</button>
+
+      <button onclick="
+          updateCalculation('1')
+      ">-</button>
+    </p>
+
+    <p>
+      <button onclick="
+            updateCalculation('1')
+      ">7</button>
+
+      <button onclick="
+            updateCalculation('1')
+      ">8</button>
+
+      <button onclick="
+             updateCalculation('1')
+      ">9</button>
+
+      <button onclick="
+          updateCalculation('1')
+      ">*</button>
+    </p>
+
+    <p>
+      <button onclick="
+             updateCalculation('1')
+      ">0</button>
+
+      <button onclick="
+        updateCalculation('1')
+      ">.</button>
+
+      <button onclick="
+        // Note: eval() takes a string and runs it as code.
+        // Avoid using eval() in real world projects since
+        // it can potentially be given harmful code to run.
+        // Only use eval() for learning purposes.
+        calculation = eval(calculation);
+        console.log(calculation);
+      ">=</button>
+
+      <button onclick="
+               updateCalculation('1')
+      ">/</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('1')
+      ">Clear</button>
+    </p>
+
+    <script>
+      let calculation = '';
+      function updateCalculation(value){
+        calculation+=value;
+        console.log(calculation);
+      }
+    </script>
+  </body>
+</html>

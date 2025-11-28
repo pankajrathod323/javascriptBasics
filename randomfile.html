@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List with Due Dates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 0;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .todo-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .todo-list {
+            margin-top: 15px;
+        }
+        .todo-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .todo-name {
+            flex: 2;
+        }
+        .todo-date {
+            flex: 1;
+            text-align: center;
+            color: #555;
+        }
+        .todo-delete button {
+            background-color: #dc3545;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: white;
+        }
+        .todo-delete button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-container">
+        <h1>Todo List</h1>
+        <input type="text" class="js-name-input" placeholder="Enter a task" />
+        <input type="date" class="js-due-date-input" />
+        <button onclick="addTodo()">Add Todo</button>
+        <div class="todo-list js-todo-list"></div>
+    </div>
+
+    <script>
+        const todoList = [
+            { name: 'make dinner', dueDate: '2022-12-22' },
+            { name: 'wash dishes', dueDate: '2022-12-22' }
+        ];
+
+        function renderTodoList() {
+            let todoListHTML = '';
+            for (let i = 0; i < todoList.length; i++) {
+                const { name, dueDate } = todoList[i];
+                const html = `
+                <div class="todo-item">
+                    <div class="todo-name">${name}</div>
+                    <div class="todo-date">${dueDate}</div>
+                    <div class="todo-delete">
+                        <button onclick="todoList.splice(${i}, 1); renderTodoList();">Delete</button>
+                    </div>
+                </div>`;
+                todoListHTML += html;
+            }
+            document.querySelector('.js-todo-list').innerHTML = todoListHTML;
+        }
+
+        function addTodo() {
+            const inputElement = document.querySelector('.js-name-input');
+            const name = inputElement.value;
+            const dateInputElement = document.querySelector('.js-due-date-input');
+            const dueDate = dateInputElement.value;
+            if (name && dueDate) {
+                todoList.push({ name, dueDate });
+                inputElement.value = '';
+                renderTodoList();
+            } else {
+                alert('Please enter both task name and due date.');
+            }
+        }
+
+        // Initial render
+        renderTodoList();
+    </script>
+</body>
+</html>

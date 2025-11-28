@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge exercise</title>
+</head>
+<body>
+  <input class="js-input-text" onkeyup="
+     showResult();
+    ">
+  <p class="js-result"></p>
+  <script>
+   function showResult(){
+   const inputElement=document.querySelector('.js-input-text').value;
+   document.querySelector('.js-result').innerHTML=`${inputElement}`;
+   
+   }
+  </script>
+</body>
+</html>

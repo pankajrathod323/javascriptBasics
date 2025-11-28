@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!-- <button class="js-button-heads" onclick="
+     chooseButton('heads');
+    ">heads</button>
+  <button class="js-button-tails" onclick="
+     chooseButton('tails');
+  ">tails</button>
+  <p class="js-choice"></p> -->
+
+  <input placeholder="Name" class="js-input-name" onkeydown="
+    //  handleKeyDown(event);
+    handleKeyDown();
+  ">
+  <button class="js-submit-button" onclick="
+       showName();
+  ">Submit</button>
+  <p class="js-show-result"></p>
+
+<script>
+  function handleKeyDown(event){
+     if (event.key==='Enter'){
+         showName();
+     }
+  }
+   function showName(){
+      let inputElement=document.querySelector('.js-input-name');
+      let name=inputElement.value;
+      document.querySelector('.js-show-result').innerHTML=`Your name ${name}`;
+   }
+
+    // function chooseButton(value){
+        // document.querySelector('.js-choice').innerHTML=`You chose:${value}`
+    // }
+</script>
+
+</body>
+</html>
