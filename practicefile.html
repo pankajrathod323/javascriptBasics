@@ -1,59 +1,23 @@
 <!DOCTYPE html>
 <html>
-  <head></head>
+  <head>
+
+  </head>
   <body>
-       
-    <button onclick="
-       playGame('heads');
-      ">heads</button>
-
-    <button onclick="
-       playGame('tails');
-    ">tails</button>
-
-    <button onclick="
-       resetScore();
-    ">Reset Score</button>
-     
+    <button class="js-button" onclick="changeText()">Finish</button>
     <script>
-      function generateRandomNumber(){
-        let computermove;
-        const randomNumber = Math.random();
-        computermove = randomNumber < 0.5 ? 'heads' : 'tails';
-        return computermove;
-      }
-
-      let score;
-      if (localStorage.getItem('score')) {
-        score = JSON.parse(localStorage.getItem('score'));
-      } else {
-        score = {
-          wins: 0,
-          losses: 0
-        };
-      }
-
-      function playGame(guess){
-        let result = '';
-        const computermove = generateRandomNumber();
-        result = (guess === computermove) ? 'You win' : 'You lose';
-
-        result === 'You win' ? score.wins++ : score.losses++;
-
-        alert(`You Choose ${guess} and computer Choose ${computermove} ${result}
-        Wins: ${score.wins} Losses: ${score.losses}`);
-
-        localStorage.setItem('score', JSON.stringify(score));
-      }
-
-      function resetScore() {
-        localStorage.removeItem('score');
-        score = {
-          wins: 0,
-          losses: 0
-        };
-        alert('Score has been reset.');
-      }
+       function changeText(){
+          const button = document.querySelector('.js-button');
+          if (button.innerHTML === 'Finish') {
+            button.innerHTML = 'Loading...';
+            setTimeout(() => {
+              button.innerHTML = 'Finished!';
+            }, 1000);
+          } else if (button.innerHTML === 'Finished!') {
+            button.innerHTML = 'Finish';
+          }
+          
+       }
     </script>
   </body>
 </html>

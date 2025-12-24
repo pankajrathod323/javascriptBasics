@@ -1,13 +1,13 @@
-     const product = {
-          name: "Smartphone",
-          price:20000
-         }
-         const product2 = {
-          name: "TV",
-          price:10000
-         }
+function runTwice(fun){
+   fun();
+   fun();
+}
 
+runTwice(function(){
+  console.log(2+3);
+})
 
-        
-         product.newProperty = true;
-         console.log(product)
+const add =function () {
+    console.log(3+3);
+}
+runTwice(add);
